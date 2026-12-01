@@ -1,0 +1,92 @@
+# Style Matplotlib de « Apprendre Python au bureau » (directeur-artistique, 30/11/2026).
+# Couleurs de la charte (styles/charte.css, variables --serie-1 à --serie-6), fond blanc, aucune transparence.
+# Emploi : plt.style.use("style/livre.mplstyle")  (chemin relatif au dossier livre-code/, comme les données).
+#
+# Taille : la figure fait la largeur utile de la page 6 × 9 (342 pt = 4,75 po). Enregistrée à 300 ppp, elle
+# s'imprime à 100 % : les corps ci-dessous sont les corps imprimés (aucun texte sous 7 pt).
+# Polices : Jost si elle est installée ou enregistrée (police des étiquettes du livre), sinon DejaVu Sans, livrée
+# avec Matplotlib (aucun avertissement dans un cas comme dans l'autre).
+# Texte : encre #1F2328 (15,80:1 sur blanc) et gris #5A6270 (6,15:1) ; séries ≥ 3:1 sur blanc.
+#
+# 01/12/2026 (directeur-artistique, relecture technique du ch. 12, I4) :
+# - un marqueur par série, en plus de la couleur, pour lire les courbes en noir et blanc (liseuse, photocopie).
+#   Ordre : rond, carré, triangle, losange, triangle pointe en bas, plus plein. Le carré (2e série) et le losange
+#   ne se suivent pas : à 4 pt, ce sont les deux formes les plus proches. Aucun effet sur bar(), hist(), pie().
+#   Un marker= écrit dans le code l'emporte sur le cycle.
+# - couleurs écrites "#RRGGBB" entre guillemets doubles, forme recommandée par la documentation de Matplotlib
+#   3.11.2 (la forme sans # est « discouraged »). Guillemets DOUBLES obligatoires : hors de ces guillemets, le #
+#   ouvre un commentaire (avec '#1F4468', la ligne du cycle est rejetée et Matplotlib revient à ses couleurs).
+#   Rendu vérifié identique au pixel à l'ancienne écriture.
+
+# --- Figure et enregistrement
+figure.figsize      : 4.75, 2.9
+figure.dpi          : 150
+figure.facecolor    : white
+figure.edgecolor    : white
+figure.titlesize    : 9.5
+figure.titleweight  : normal
+savefig.dpi         : 300
+savefig.facecolor   : white
+savefig.edgecolor   : white
+savefig.transparent : False
+savefig.bbox        : tight
+savefig.pad_inches  : 0.05
+
+# --- Polices et texte
+font.family         : sans-serif
+font.sans-serif     : Jost, DejaVu Sans
+font.size           : 8.5
+text.color          : "#1F2328"
+
+# --- Axes
+axes.facecolor      : white
+axes.edgecolor      : "#5A6270"
+axes.linewidth      : 0.6
+axes.labelcolor     : "#1F2328"
+axes.labelsize      : 8.5
+axes.titlesize      : 9.5
+axes.titleweight    : normal
+axes.titlelocation  : left
+axes.titlepad       : 8
+axes.spines.top     : False
+axes.spines.right   : False
+axes.grid           : True
+axes.grid.axis      : y
+axes.axisbelow      : True
+# 6 couleurs × 6 marqueurs, appariés (+ : même longueur obligatoire)
+axes.prop_cycle     : cycler(color=["#1F4468", "#B87A14", "#A3392B", "#5E9BC9", "#3E7C59", "#8A9099"]) + cycler(marker=["o", "s", "^", "D", "v", "P"])
+
+# --- Quadrillage (filet pâle, jamais du texte)
+grid.color          : "#E4DFD3"
+grid.linewidth      : 0.6
+grid.linestyle      : -
+grid.alpha          : 1.0
+
+# --- Graduations
+xtick.color         : "#5A6270"
+ytick.color         : "#5A6270"
+xtick.labelcolor    : "#1F2328"
+ytick.labelcolor    : "#1F2328"
+xtick.labelsize     : 7.5
+ytick.labelsize     : 7.5
+xtick.major.size    : 3
+ytick.major.size    : 0
+xtick.major.width   : 0.6
+
+# --- Tracés (couleurs pleines : aucun alpha)
+lines.linewidth     : 1.8
+lines.markersize    : 4
+patch.edgecolor     : white
+patch.linewidth     : 0.5
+patch.force_edgecolor : False
+scatter.edgecolors  : face
+hist.bins           : auto
+
+# --- Légende : cadre blanc plein (masque les courbes qu'elle recouvre), sans transparence
+legend.frameon      : True
+legend.framealpha   : 1.0
+legend.facecolor    : white
+legend.edgecolor    : white
+legend.fontsize     : 7.5
+legend.title_fontsize : 8
+legend.loc          : best
