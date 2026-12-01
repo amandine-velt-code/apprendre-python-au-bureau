@@ -1,4 +1,4 @@
-# Style Matplotlib de « Apprendre Python au bureau » (directeur-artistique, 30/11/2026).
+# Style Matplotlib de « Mettez Python au travail ».
 # Couleurs de la charte (styles/charte.css, variables --serie-1 à --serie-6), fond blanc, aucune transparence.
 # Emploi : plt.style.use("style/livre.mplstyle")  (chemin relatif au dossier livre-code/, comme les données).
 #
@@ -8,7 +8,7 @@
 # avec Matplotlib (aucun avertissement dans un cas comme dans l'autre).
 # Texte : encre #1F2328 (15,80:1 sur blanc) et gris #5A6270 (6,15:1) ; séries ≥ 3:1 sur blanc.
 #
-# 01/12/2026 (directeur-artistique, relecture technique du ch. 12, I4) :
+# Marqueurs :
 # - un marqueur par série, en plus de la couleur, pour lire les courbes en noir et blanc (liseuse, photocopie).
 #   Ordre : rond, carré, triangle, losange, triangle pointe en bas, plus plein. Le carré (2e série) et le losange
 #   ne se suivent pas : à 4 pt, ce sont les deux formes les plus proches. Aucun effet sur bar(), hist(), pie().

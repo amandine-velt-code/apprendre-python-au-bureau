@@ -1,6 +1,6 @@
-# Apprendre Python au bureau — fichiers compagnons
+# Mettez Python au travail — fichiers compagnons
 
-Ces notebooks reprennent le code du livre « Apprendre Python au bureau » d'Amandine Velt, chapitre par
+Ces notebooks reprennent le code du livre « Mettez Python au travail » d'Amandine Velt, chapitre par
 chapitre, édition 1. Les résultats imprimés dans le livre ont été obtenus avec les versions
 listées dans `versions.txt`.
 
