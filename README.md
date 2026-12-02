@@ -7,26 +7,31 @@ listées dans `versions.txt`.
 ## Installer
 
 Il faut Python 3.14 (le code du livre a été exécuté avec cette version) ; une version 3.12 ou plus récente
-fonctionne aussi. L'installation de Python est détaillée au chapitre 1 du livre.
+fonctionne aussi. L'installation de Python est détaillée au chapitre 1 du livre, pour Windows, macOS et Linux.
 
-1. Décompressez le fichier téléchargé. Vous obtenez un dossier nommé `apprendre-python-au-bureau-main` :
-   renommez-le `python-au-bureau`. Il doit contenir directement le dossier `donnees` et le fichier
-   `requirements.txt`.
-2. Placez ce dossier dans votre dossier personnel : `C:\Users\votre nom` sous Windows, le dossier qui porte
-   votre nom sous macOS. Évitez le Bureau et Documents, qui sont souvent synchronisés avec OneDrive (Windows) ou
-   iCloud (macOS) : le dossier contient des milliers de fichiers, inutiles à synchroniser.
-3. Préparez la « boîte à outils » du livre, comme au chapitre 1 : un simple dossier nommé `.venv`, rangé dans le
-   dossier du livre, qui contient les bibliothèques dans les versions du livre. Elle ne touche ni à vos documents
-   ni aux autres programmes. Tapez les commandes une par une, Entrée après chacune : la première vous place dans
-   le dossier du livre (`cd`, « changer de dossier »), la deuxième fabrique la boîte, la troisième l'ouvre (on dit
-   « l'activer »), la quatrième y range les bibliothèques, la dernière lance JupyterLab.
+1. Sur cette page, cliquez sur le bouton « Code », puis sur « Download ZIP » (télécharger le ZIP).
+2. Décompressez le fichier : sous Windows, clic droit, « Extraire tout », puis validez ; sous macOS, double-cliquez
+   sur le fichier `.zip` (Safari l'a peut-être déjà décompressé tout seul). Gardez le dossier qui contient
+   directement le dossier `donnees` et le fichier `requirements.txt` : sous Windows, c'est en général le second de
+   deux dossiers `apprendre-python-au-bureau-main` rangés l'un dans l'autre.
+3. Renommez ce dossier `python-au-bureau`, le nom qu'emploie tout le livre.
+4. Placez-le dans votre dossier personnel : tapez `%USERPROFILE%` dans la barre d'adresse de l'Explorateur de
+   fichiers (Windows), ou Maj+Cmd+H dans le Finder (macOS) ; sous Linux, c'est le dossier `~`. Évitez le Bureau et
+   Documents, souvent synchronisés avec OneDrive (Windows) ou iCloud Drive (macOS) : le dossier contiendra des
+   milliers de fichiers, inutiles à synchroniser.
+5. Préparez l'environnement du livre, comme au chapitre 1 : un environnement virtuel, c'est-à-dire un simple dossier
+   nommé `.venv`, rangé dans le dossier du livre, qui contient un Python et les bibliothèques dans les versions du
+   livre. Il ne touche ni à vos documents ni aux autres programmes. Tapez les commandes une par une, Entrée après
+   chacune : la première vous place dans le dossier du livre (`cd`, « changer de dossier »), la deuxième crée
+   l'environnement, la troisième l'active, la quatrième y installe les bibliothèques, la dernière lance JupyterLab.
 
 Vérifiez la première ligne avant de taper la deuxième : sous Windows, l'invite (le texte à gauche de l'endroit où
-vous tapez) doit alors se terminer par `python-au-bureau>` ; sous macOS, `cd` ne répond rien quand il trouve le
-dossier. Après la troisième ligne, l'invite commence par `(.venv)` : la boîte est ouverte. L'installation a réussi
-quand la dernière ligne affichée par pip commence par « Successfully installed ».
+vous tapez) doit alors se terminer par `python-au-bureau>` ; sous macOS et Linux, `cd` ne répond rien quand il
+trouve le dossier, et `pwd` affiche un chemin qui finit par `python-au-bureau`. Après la troisième ligne, l'invite
+commence par `(.venv)` : l'environnement est activé. L'installation a réussi quand une ligne affichée par pip
+commence par « Successfully installed ».
 
-Sous Windows, dans l'Invite de commandes (PowerShell refuse souvent d'ouvrir la boîte) :
+Sous Windows, dans l'Invite de commandes (et non PowerShell) :
 
 ```
 cd %USERPROFILE%\python-au-bureau
@@ -49,28 +54,33 @@ jupyter lab
 Sous Linux, mêmes commandes qu'avec macOS, avec `python3` au lieu de `python3.14` (version 3.12 ou plus récente ;
 sous Debian, installez d'abord le paquet `python3-venv`).
 
-Aux séances suivantes, la boîte est prête : tapez seulement la ligne `cd …`, la ligne qui ouvre la boîte (la
-troisième), puis `jupyter lab`.
+Quand vous revenez travailler, par exemple après avoir éteint l'ordinateur, l'environnement est déjà prêt : tapez
+seulement la ligne `cd …`, la ligne d'activation (la troisième), puis `jupyter lab`. En fin de séance, enregistrez
+le notebook (Ctrl+S, Cmd+S sur Mac), puis appuyez deux fois sur Ctrl+C dans le terminal pour arrêter JupyterLab
+(sur Mac aussi, c'est bien la touche Ctrl).
 
 Si ça ne marche pas :
 
 - `cd` ne trouve pas le dossier, ou pip répond « ERROR: Could not open requirements file » : vous n'étiez pas dans
   le dossier du livre. Vérifiez le nom et la place du dossier `python-au-bureau`, retapez la ligne `cd …` en entier
-  et vérifiez l'invite, puis reprenez à la ligne qui fabrique la boîte et tapez la suite. La boîte fabriquée
-  ailleurs ne touche à rien : ignorez-la.
-- « pip » ou « jupyter » n'est pas reconnu : la boîte n'est pas ouverte. Retapez la ligne `cd …` en entier, puis
-  celle qui ouvre la boîte.
-- `python --version` affiche moins de 3.12, ou pip ne trouve pas une version : videz et refaites la boîte avec
-  `py -3.14 -m venv --clear .venv` (Windows) ou `python3.14 -m venv --clear .venv` (macOS) ; `--clear` (« vider »)
-  ne vide que le dossier `.venv`. Ouvrez-la ensuite et relancez `pip install`.
+  et vérifiez l'invite, puis reprenez à la ligne qui crée l'environnement et tapez la suite. Un environnement créé
+  ailleurs ne touche à rien : ignorez-le.
+- « pip » ou « jupyter » n'est pas reconnu : l'environnement n'est pas activé. Retapez la ligne `cd …` en entier,
+  puis la ligne d'activation, et vérifiez que l'invite commence par `(.venv)`.
+- `python --version` affiche moins de 3.12, ou pip ne trouve pas une version : videz et refaites l'environnement
+  avec `py -3.14 -m venv --clear .venv` (Windows) ou `python3.14 -m venv --clear .venv` (macOS) ; `--clear`
+  (« vider ») ne vide que le dossier `.venv`. Activez-le ensuite et relancez `pip install`.
 
-## Ordinateur plus ancien : Google Colab
+## Sans rien installer : Google Colab
 
-Si l'ordinateur ne peut pas faire tourner Python 3.12 ou plus récent, il reste Google Colab : un service gratuit de
-Google, qui s'ouvre dans le navigateur avec un compte Google. Ouvrez l'adresse `colab.research.google.com/github`,
-cherchez `amandine-velt-code` et ouvrez le notebook du chapitre. Déposez le ZIP du compagnon dans le panneau
-Fichiers, à gauche, et lancez d'abord une cellule de trois lignes : `!unzip -q apprendre*.zip`, puis
-`%cd apprendre-python-au-bureau-main`, puis `%pip install -r requirements.txt`.
+Si Python ne peut pas s'installer sur votre ordinateur, il reste Google Colab : un service gratuit de Google, qui
+s'ouvre dans le navigateur avec un compte Google. La marche à suivre complète est au chapitre 1 du livre
+(sous-partie « Sans rien installer : Google Colab »). En bref : téléchargez le ZIP (étape 1 ci-dessus, sans le
+décompresser), ouvrez l'adresse `colab.research.google.com/github`, cherchez `amandine-velt-code` et ouvrez le
+notebook du chapitre ; enregistrez-en une copie dans votre Drive (« File », puis « Save a copy in Drive ») ;
+déposez le ZIP dans le panneau Fichiers et lancez d'abord une cellule de trois lignes : `!unzip -q apprendre*.zip`,
+puis `%cd apprendre-python-au-bureau-main`, puis `%pip install -r requirements.txt`. Les fichiers déposés
+disparaissent à la fin de la séance : refaites ces gestes à chaque fois.
 
 Attention, ce que vous y déposez part chez Google : les fichiers du livre, oui ; vos fichiers de travail, jamais.
 Une partie du chapitre 5 et les chapitres 6 et 15, qui travaillent sur les dossiers de l'ordinateur et dans un
