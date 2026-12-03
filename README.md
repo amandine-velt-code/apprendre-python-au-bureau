@@ -76,11 +76,17 @@ Si ça ne marche pas :
 Si Python ne peut pas s'installer sur votre ordinateur, il reste Google Colab : un service gratuit de Google, qui
 s'ouvre dans le navigateur avec un compte Google. La marche à suivre complète est au chapitre 1 du livre
 (sous-partie « Sans rien installer : Google Colab »). En bref : téléchargez le ZIP (étape 1 ci-dessus, sans le
-décompresser), ouvrez l'adresse `colab.research.google.com/github`, cherchez `amandine-velt-code` et ouvrez le
-notebook du chapitre ; enregistrez-en une copie dans votre Drive (« File », puis « Save a copy in Drive ») ;
-déposez le ZIP dans le panneau Fichiers et lancez d'abord une cellule de trois lignes : `!unzip -q apprendre*.zip`,
-puis `%cd apprendre-python-au-bureau-main`, puis `%pip install -r requirements.txt`. Les fichiers déposés
-disparaissent à la fin de la séance : refaites ces gestes à chaque fois.
+décompresser ; sur Mac, si Safari l'a décompressé, désactivez l'option « Ouvrir automatiquement les fichiers
+“fiables” » (Safari > Réglages, ou Préférences sur un Mac plus ancien, puis Général), puis téléchargez de nouveau
+le ZIP). Ouvrez l'adresse `https://colab.research.google.com/github/`, tapez `amandine-velt-code`
+dans la barre de recherche, sélectionnez le dépôt `amandine-velt-code/apprendre-python-au-bureau`, puis cliquez sur
+le notebook du chapitre. Enregistrez-en une copie dans votre Drive (« Fichier », puis « Enregistrer une copie dans
+Drive ») et travaillez toujours dans cette copie : le notebook du dépôt, lui, ne change jamais. Déposez le ZIP dans le
+panneau Fichiers (icône en forme de dossier, à gauche), cliquez sur la cellule de titre du notebook, puis sur
+« + Code », et exécutez avec Maj+Entrée une cellule de trois lignes : `!unzip -o -q apprendre*.zip`, puis
+`%cd apprendre-python-au-bureau-main`, puis `%pip install -r requirements.txt`. Quand Colab demande de redémarrer la
+session après l'installation (à chaque séance), acceptez, puis exécutez de nouveau cette cellule. Les fichiers déposés disparaissent à
+la fin de la séance : à chaque séance, déposez de nouveau le ZIP et commencez par cette cellule.
 
 Attention, ce que vous y déposez part chez Google : les fichiers du livre, oui ; vos fichiers de travail, jamais.
 Une partie du chapitre 5 et les chapitres 6 et 15, qui travaillent sur les dossiers de l'ordinateur et dans un
@@ -105,5 +111,5 @@ ouvrez-le dans l'éditeur de JupyterLab pour le lire, et ne le modifiez pas. `no
 
 Le code et les notebooks sont sous licence MIT (fichier `LICENSE`) : vous pouvez les réutiliser, les modifier et
 les partager, en gardant la mention de licence. Les données gardent leur propre licence (Licence Ouverte /
-Open Licence d'Etalab), détaillée fichier par fichier dans `donnees/LICENCES.md`. La police de `polices/` est sous
+Open Licence d'Etalab, sauf `formule_excel.xlsx`, sous licence MIT), détaillée fichier par fichier dans `donnees/LICENCES.md`. La police de `polices/` est sous
 licence SIL Open Font License 1.1 (fichier `polices/OFL-Jost.txt`).
