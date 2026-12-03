@@ -84,8 +84,9 @@ le notebook du chapitre. Enregistrez-en une copie dans votre Drive (« Fichier �
 Drive ») et travaillez toujours dans cette copie : le notebook du dépôt, lui, ne change jamais. Déposez le ZIP dans le
 panneau Fichiers (icône en forme de dossier, à gauche), cliquez sur la cellule de titre du notebook, puis sur
 « + Code », et exécutez avec Maj+Entrée une cellule de trois lignes : `!unzip -o -q apprendre*.zip`, puis
-`%cd apprendre-python-au-bureau-main`, puis `%pip install -r requirements.txt`. Quand Colab demande de redémarrer la
-session après l'installation (à chaque séance), acceptez, puis exécutez de nouveau cette cellule. Les fichiers déposés disparaissent à
+`%cd apprendre-python-au-bureau-main`, puis `%pip install -r requirements.txt`. Les lignes « ERROR: pip's dependency
+resolver… » qui précèdent « Successfully installed » sont attendues : l'installation a réussi. Quand Colab demande de
+redémarrer la session après l'installation (à chaque séance), acceptez, puis exécutez de nouveau cette cellule. Les fichiers déposés disparaissent à
 la fin de la séance : à chaque séance, déposez de nouveau le ZIP et commencez par cette cellule.
 
 Attention, ce que vous y déposez part chez Google : les fichiers du livre, oui ; vos fichiers de travail, jamais.
