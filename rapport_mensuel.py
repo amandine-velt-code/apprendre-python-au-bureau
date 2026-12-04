@@ -405,15 +405,18 @@ def jour_d_envoi(mois):
 
 
 # Étape 7 : l'e-mail préparé, jamais envoyé
+# exemple : mois vaut "2025-04", et phrases, les 5 d'avril
 def preparer_email(mois, phrases, pdf, dossier):
     message = EmailMessage(policy=policy.SMTP)
-    message["From"] = EXPEDITEUR
-    message["To"] = DESTINATAIRE
+    message["From"] = EXPEDITEUR  # "service.administratif@…"
+    message["To"] = DESTINATAIRE  # "direction@example.com"
+    # "Note carburants : avril 2025"
     message["Subject"] = f"Note carburants : {nom_du_mois(mois)}"
     # Outlook ouvre alors le fichier comme un brouillon à envoyer
     message["X-Unsent"] = "1"
     texte = "Bonjour,\n\nVoici les chiffres du mois :\n\n"
-    for phrase in phrases:
+    for phrase in phrases:  # 1er tour : "En avril 2025, …"
+        # texte finit alors par "- En avril 2025, …\n"
         texte = texte + "- " + phrase + "\n"
     texte = texte + "\nLa note complète est en pièce jointe.\n"
     message.set_content(texte, cte="base64")
@@ -428,51 +431,55 @@ def preparer_email(mois, phrases, pdf, dossier):
 # La chaîne complète
 def rapport(mois):
     """Produit tous les fichiers du rapport d'un mois."""
+    # exemple : mois vaut "2025-04"
     Path("sorties").mkdir(exist_ok=True)
     noter(f"Rapport du mois : {nom_du_mois(mois)}")
+    # 105895 relevés, et ["2025-01", …, "2025-04"]
     releves, mois_annee = lire_releves(mois)
-    hors_bornes = controler(releves, mois)
-    dossier = ranger(mois)
-    moyennes = consolider(releves, mois_annee, dossier)
+    hors_bornes = controler(releves, mois)  # 1 relevé, Huningue
+    dossier = ranger(mois)  # le dossier rapport_2025-04, vide
+    moyennes = consolider(releves, mois_annee, dossier)  # 4 mois
     synthese(mois, moyennes, hors_bornes, dossier)
     images = tracer_graphiques(mois, moyennes, mois_annee,
-                               dossier)
-    phrases = phrases_du_mois(mois, moyennes, mois_annee)
-    tableau = tableau_du_mois(mois, moyennes)
-    note_word(mois, phrases, tableau, images, dossier)
+                               dossier)  # 2 images PNG
+    phrases = phrases_du_mois(mois, moyennes, mois_annee)  # 5
+    tableau = tableau_du_mois(mois, moyennes)  # 5 lignes
+    note_word(mois, phrases, tableau, images, dossier)  # .docx
     pdf = note_pdf(mois, phrases, tableau, images, dossier)
     noter("Note : Word et PDF")
-    preparer_email(mois, phrases, pdf, dossier)
+    preparer_email(mois, phrases, pdf, dossier)  # .eml
     noter(f"E-mail : prêt, à envoyer le {jour_d_envoi(mois)}")
-    produits = sorted(dossier.glob("*"), key=str)
+    produits = sorted(dossier.glob("*"), key=str)  # 7 fichiers
     noter(f"Terminé : {len(produits)} fichiers dans "
           f"{dossier.as_posix()}")
-    for fichier in produits:
+    for fichier in produits:  # 1er : gazole_courbe_2025-04.png
         noter(f"  {fichier.name}")
 
 
-def mois_demande(arguments):
+# exemple : on a tapé python rapport_mensuel.py 2025-04
+def mois_demande(arguments):  # ["rapport_mensuel.py", "2025-04"]
     """Le mois tapé après le nom du script, sinon le précédent."""
-    if len(arguments) > 1:
-        return arguments[1]
-    premier = date.today().replace(day=1)
-    return f"{premier - timedelta(days=1):%Y-%m}"
+    if len(arguments) > 1:  # 2 > 1 : vrai, notre cas
+        return arguments[1]  # "2025-04"
+    # pas notre cas ; sans mois, lancé le 2 mai 2025 :
+    premier = date.today().replace(day=1)  # 2025-05-01
+    return f"{premier - timedelta(days=1):%Y-%m}"  # "2025-04"
 
 
 def main():
     matplotlib.use("Agg")  # aucun graphique à l'écran
-    os.chdir(Path(__file__).parent)
+    os.chdir(Path(__file__).parent)  # le dossier du script
     Path("sorties").mkdir(exist_ok=True)
-    mois = mois_demande(sys.argv)
+    mois = mois_demande(sys.argv)  # "2025-04"
     chemin = Path("donnees") / "releves" / f"prix_{mois}.xlsx"
-    if not chemin.exists():
+    if not chemin.exists():  # le classeur existe : pas notre cas
         noter(f"Pas de classeur pour « {mois} » "
               "dans donnees/releves.")
         noter("Format attendu : AAAA-MM, par exemple 2025-04.")
         sys.exit(1)
     try:
-        rapport(mois)
-    except Exception as erreur:
+        rapport(mois)  # "2025-04" : les sept étapes
+    except Exception as erreur:  # aucune erreur : pas notre cas
         noter(f"Arrêt sur une erreur : {erreur}")
         raise
 
